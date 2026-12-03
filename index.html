@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio | Web Dev I Lab 3</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">My Portfolio</a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero section fade-in">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-greeting">Hi, I am</p>
+          <h1 class="hero-role">Full Stack Developer</h1>
+          <p class="hero-subtext">
+            Building responsive web interfaces and clean front-end experiences with modern HTML and CSS.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-ring">
+            <div class="avatar-placeholder" role="img" aria-label="Developer profile avatar">
+              <span>JD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="about" class="about section fade-in">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="about-copy">
+          Hello! I am currently building my skills in web development, focusing on clean layouts,
+          responsive design, and interactive UI details. As a B.Tech student exploring software and
+          AI-driven tools, I enjoy turning ideas into structured, accessible web pages and improving
+          my code with every lab.
+        </p>
+      </div>
+    </section>
+
+    
+    <section id="skills" class="skills section fade-in">
+      <div class="container">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>HTML5</h3>
+            <p>Semantic Markup &amp; Forms</p>
+          </article>
+          <article class="skill-card">
+            <h3>CSS3</h3>
+            <p>Flexbox, Grid  Animations</p>
+          </article>
+          <article class="skill-card">
+            <h3>JavaScript</h3>
+            <p>DOM Manipulation  Interactive Logic</p>
+          </article>
+          <article class="skill-card">
+            <h3>Git  GitHub</h3>
+            <p>Version Control  Hosting</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="projects" class="projects section fade-in">
+      <div class="container">
+        <h2 class="section-title">My Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3>Responsive Landing Page</h3>
+            <p>
+              A multi-section landing page structured with Flexbox and CSS Grid, styled using
+              relative units and smooth hover transitions.
+            </p>
+            <span class="project-tag">HTML • CSS Grid</span>
+          </article>
+
+          <article class="project-card">
+            <h3>Interactive Card Showcase</h3>
+            <p>
+              A clean card layout featuring keyframe entrance animations, transform micro-interactions,
+              and mobile-first breakpoints.
+            </p>
+            <span class="project-tag">Flexbox • CSS Animations</span>
+          </article>
+
+          <article class="project-card">
+            <h3>Personal Profile v1</h3>
+            <p>
+              An earlier lab build upgraded with semantic structure, consistent typography, and
+              adaptive spacing across screens.
+            </p>
+            <span class="project-tag">Responsive UI</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="contact" class="contact section fade-in">
+      <div class="container">
+        <h2 class="section-title">Contact Me</h2>
+        <form class="contact-form" action="#" method="post">
+          <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message:</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="Write your message"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 My Portfolio. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" class="back-to-top" aria-label="Back to top">&uarr; Back to Top</a>
+</body>
+</html>

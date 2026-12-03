@@ -1,0 +1,520 @@
+/* =========================================
+   1. CSS Variables & Base Reset (Mobile-First)
+   ========================================= */
+:root {
+  --primary: #0645ad;
+  --primary-dark: #043282;
+  --accent: #ff7a59;
+  --accent-warm: #ffb703;
+  --bg-page: #ffffff;
+  --bg-surface: #f7f9fc;
+  --text-main: #1b2230;
+  --text-muted: #4b5565;
+  --border-light: #e2e8f0;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.85rem;
+  --transition-fast: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px; /* Base for rem calculations */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 3.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--text-main);
+}
+
+/* =========================================
+   2. Keyframe Animations
+   ========================================= */
+@keyframes roleColorShift {
+  0% {
+    color: var(--accent);
+  }
+  50% {
+    color: var(--primary);
+  }
+  100% {
+    color: #e63946;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.7s ease both;
+}
+
+/* =========================================
+   3. Header (Flexbox)
+   ========================================= */
+.site-header {
+  background-color: var(--primary);
+  color: #ffffff;
+  padding-block: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.logo:hover {
+  transform: scale(1.03);
+  opacity: 0.95;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 0.2rem;
+  transition: color var(--transition-fast);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 0.125rem;
+  background-color: var(--accent-warm);
+  transition: width var(--transition-fast);
+}
+
+.nav-links a:hover {
+  color: var(--accent-warm);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* =========================================
+   4. Hero Section (Flexbox, Mobile-First)
+   ========================================= */
+.hero {
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+  padding-top: 2.5rem;
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column-reverse; /* Text above image on mobile */
+  align-items: center;
+  text-align: center;
+  gap: 2.25rem;
+  width: 100%;
+}
+
+.hero-text {
+  max-width: 38rem;
+}
+
+.hero-greeting {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hero-role {
+  font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-top: 0.25rem;
+  animation: roleColorShift 4s infinite alternate ease-in-out;
+}
+
+.hero-subtext {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.avatar-ring {
+  width: 13rem;
+  height: 13rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dce8ff, #eef3ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease;
+}
+
+.avatar-ring:hover {
+  transform: scale(1.04) rotate(1.5deg);
+}
+
+.avatar-placeholder {
+  width: 9.5rem;
+  height: 9.5rem;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+/* =========================================
+   5. Buttons & Interactive Transitions
+   ========================================= */
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.7em 1.5em;
+  border-radius: var(--radius-sm);
+  border: 0.125rem solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast),
+    color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-0.18rem);
+  box-shadow: 0 0.5rem 1.2rem rgba(6, 69, 173, 0.22);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+  transform: translateY(-0.18rem);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* =========================================
+   6. About Section
+   ========================================= */
+.about-copy {
+  max-width: 58rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* =========================================
+   7. Skills & Projects (CSS Grid)
+   ========================================= */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.skill-card {
+  background-color: var(--primary);
+  color: #ffffff;
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.skill-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+
+.skill-card p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.skill-card:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-0.3rem);
+  box-shadow: 0 0.75rem 1.5rem rgba(6, 69, 173, 0.2);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.project-card {
+  background-color: var(--bg-page);
+  border: 0.0625rem solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: 0 0.25rem 0.9rem rgba(15, 23, 42, 0.05);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.project-card h3 {
+  font-size: 1.2rem;
+  color: var(--text-main);
+}
+
+.project-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.project-tag {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  background-color: #edf3ff;
+  padding: 0.25em 0.7em;
+  border-radius: 999px;
+}
+
+.project-card:hover {
+  transform: translateY(-0.35rem);
+  border-color: var(--primary);
+  box-shadow: 0 0.85rem 1.75rem rgba(6, 69, 173, 0.12);
+}
+
+/* =========================================
+   8. Contact Form & Footer
+   ========================================= */
+.contact-form {
+  max-width: 32rem;
+  margin-inline: auto;
+  background-color: var(--bg-surface);
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  border: 0.0625rem solid var(--border-light);
+}
+
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background-color: #ffffff;
+  border: 0.0625rem solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(6, 69, 173, 0.15);
+}
+
+.site-footer {
+  background-color: var(--primary);
+  color: #ffffff;
+  padding-block: 1.25rem;
+  margin-top: 2rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+
+.footer-links a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 4vw;
+  bottom: 2.5vh;
+  background-color: var(--primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0.35rem 0.9rem rgba(0, 0, 0, 0.18);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.back-to-top:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-0.2rem);
+}
+
+/* =========================================
+   9. Media Queries (Tablet & Desktop)
+   ========================================= */
+@media (min-width: 48rem) {
+  /* Tablet: ~768px */
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+@media (min-width: 64rem) {
+  /* Desktop: ~1024px */
+  .hero-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
+
+  .avatar-ring {
+    width: 18rem;
+    height: 18rem;
+  }
+
+  .avatar-placeholder {
+    width: 13rem;
+    height: 13rem;
+    font-size: 3rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
